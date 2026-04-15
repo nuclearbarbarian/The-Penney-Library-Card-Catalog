@@ -1,0 +1,14 @@
+# Rust / Tauri build artifacts
+src-tauri/target/
+
+# macOS
+.DS_Store
+
+# Database (local data, not tracked)
+*.db
+*.db-wal
+*.db-shm
+
+# IDE
+.vscode/
+.idea/

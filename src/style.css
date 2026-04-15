@@ -1,0 +1,740 @@
+/* The Penney Library Card Catalog — Penney Design System v1.0 */
+
+/* === Fonts === */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+/* === PDS Tokens === */
+:root {
+    --color-ink: #1A1A1A;
+    --color-newsprint: #F5F2E8;
+    --color-paper: #FDFCF9;
+    --color-warm-gray: #9C9788;
+    --color-blue: #2B4B6F;
+    --color-red: #8B2B2B;
+    --color-yellow: #C4A035;
+    --color-green: #3D5C3D;
+    --color-gray-90: #2D2D2D;
+    --color-gray-70: #5C5C5C;
+    --color-gray-50: #8A8A8A;
+    --color-gray-30: #B8B8B8;
+    --color-gray-15: #DCDCDC;
+
+    --font-serif: 'Source Serif 4', 'Charter', 'Georgia', serif;
+    --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+
+    --text-display: 30px;
+    --text-h1: 24px;
+    --text-h2: 19px;
+    --text-h3: 15px;
+    --text-h4: 12px;
+    --text-body: 12px;
+    --text-caption: 10px;
+
+    --space-xs: 6px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 24px;
+    --space-xl: 36px;
+    --space-2xl: 48px;
+
+    --border-hairline: 0.5px solid var(--color-gray-50);
+    --border-light: 1px solid var(--color-gray-50);
+    --border-medium: 1px solid var(--color-ink);
+    --border-heavy: 2px solid var(--color-ink);
+}
+
+/* === Reset === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-newsprint);
+}
+
+/* === App Layout === */
+#app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-lg);
+}
+
+/* === Header === */
+.app-header {
+    text-align: center;
+    padding-bottom: var(--space-lg);
+    border-bottom: var(--border-heavy);
+    margin-bottom: var(--space-lg);
+}
+
+.app-header h1 {
+    font-size: var(--text-h1);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+}
+
+.app-header .subtitle {
+    font-size: var(--text-caption);
+    font-style: italic;
+    color: var(--color-warm-gray);
+}
+
+/* === Navigation === */
+.nav-bar {
+    display: flex;
+    gap: var(--space-xs);
+    border-bottom: var(--border-medium);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-xs);
+}
+
+.nav-btn {
+    font-family: var(--font-serif);
+    font-size: var(--text-h4);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: none;
+    border: none;
+    color: var(--color-warm-gray);
+    cursor: pointer;
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-btn:hover { color: var(--color-ink); }
+.nav-btn.active {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-ink);
+}
+
+/* === Search Bar === */
+.search-bar {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    align-items: center;
+}
+
+.search-bar input {
+    flex: 1;
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    padding: var(--space-xs) var(--space-sm);
+    border: var(--border-medium);
+    background: var(--color-paper);
+    color: var(--color-ink);
+}
+
+.search-bar input::placeholder { color: var(--color-gray-50); }
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--color-blue);
+}
+
+/* === Buttons === */
+.btn {
+    font-family: var(--font-serif);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: var(--space-xs) var(--space-sm);
+    border: var(--border-medium);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn:hover { background: var(--color-gray-15); }
+
+.btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.btn-primary:hover { background: var(--color-gray-90); }
+
+.btn-danger {
+    color: var(--color-red);
+    border-color: var(--color-red);
+}
+
+.btn-danger:hover { background: #f5e8e8; }
+
+/* === Card Drawer === */
+.drawer-container {
+    display: flex;
+    gap: var(--space-lg);
+}
+
+.drawer-tabs {
+    width: 60px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.drawer-tab {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    text-align: center;
+    padding: 4px 0;
+    border: var(--border-hairline);
+    background: var(--color-paper);
+    color: var(--color-gray-70);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    position: relative;
+}
+
+.drawer-tab:hover {
+    background: var(--color-gray-15);
+    color: var(--color-ink);
+}
+
+.drawer-tab.active {
+    background: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.drawer-tab .tab-count {
+    font-size: 8px;
+    color: var(--color-gray-50);
+    display: block;
+}
+
+.drawer-tab.active .tab-count {
+    color: var(--color-gray-30);
+}
+
+.drawer-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.drawer-label {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--border-light);
+    color: var(--color-gray-70);
+}
+
+/* === Catalog Card (1942-1970 LoC format) === */
+.catalog-card {
+    background: var(--color-paper);
+    border: var(--border-medium);
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    position: relative;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+    min-height: 160px;
+    /* Simulate card stock texture */
+    box-shadow: 1px 1px 0 var(--color-gray-30);
+}
+
+.catalog-card:hover {
+    box-shadow: 2px 2px 0 var(--color-gray-50);
+}
+
+.catalog-card.expanded {
+    box-shadow: 3px 3px 0 var(--color-gray-50);
+}
+
+/* Subject cards get a red top stripe (period-accurate) */
+.catalog-card.card-subject {
+    border-top: 3px solid var(--color-red);
+}
+
+/* Title cards get a blue top accent */
+.catalog-card.card-title {
+    border-top: 3px solid var(--color-blue);
+}
+
+/* Added entry cards */
+.catalog-card.card-added_entry {
+    border-top: 3px solid var(--color-warm-gray);
+}
+
+/* Card heading (typed at top for non-main cards) */
+.card-typed-heading {
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+    font-size: 12px;
+}
+
+.card-subject .card-typed-heading {
+    text-transform: uppercase;
+}
+
+/* Call number area (left column) */
+.card-body {
+    position: relative;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 0 var(--space-sm);
+}
+
+.card-call-number {
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--color-ink);
+    padding-top: 2px;
+}
+
+.card-call-number .call-line {
+    display: block;
+}
+
+/* Bibliographic area (right column) */
+.card-biblio {
+    min-width: 0;
+}
+
+/* Main entry (author line) — first indention */
+.card-main-entry {
+    /* No indent — this IS the first indention position */
+}
+
+/* Title and imprint — continuation lines at second indention */
+.card-title-line {
+    text-indent: -16px;
+    padding-left: 16px;
+}
+
+/* Physical description */
+.card-physical {
+    text-indent: 16px;
+}
+
+/* Notes */
+.card-notes {
+    text-indent: 16px;
+    margin-top: var(--space-xs);
+}
+
+/* ISBN */
+.card-isbn {
+    text-indent: 16px;
+    margin-top: var(--space-xs);
+}
+
+/* Tracings (bottom of card) */
+.card-tracings {
+    margin-top: var(--space-sm);
+    font-size: 10px;
+    padding-top: var(--space-xs);
+    border-top: var(--border-hairline);
+}
+
+.card-tracings .subject-tracing {
+    text-transform: uppercase;
+}
+
+/* The rod hole */
+.card-hole {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--color-gray-50);
+    margin: var(--space-sm) auto 0;
+}
+
+/* Read badge */
+.card-read-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #2d6a2e;
+    background: var(--color-paper, #f5f0e8);
+    padding: 2px 4px;
+}
+
+/* === Card Detail Panel === */
+.card-detail {
+    display: none;
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: var(--border-hairline);
+}
+
+.catalog-card.expanded .card-detail {
+    display: block;
+}
+
+.card-detail-row {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: 4px;
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+}
+
+.card-detail-label {
+    font-weight: 700;
+    min-width: 100px;
+    flex-shrink: 0;
+    font-size: var(--text-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-gray-70);
+    padding-top: 2px;
+}
+
+.card-detail-value {
+    color: var(--color-ink);
+}
+
+.card-actions {
+    display: flex;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: var(--border-hairline);
+}
+
+/* === View Selector (Author/Title/Subject) === */
+.view-selector {
+    display: flex;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+}
+
+.view-btn {
+    font-family: var(--font-serif);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px var(--space-sm);
+    border: var(--border-hairline);
+    background: var(--color-paper);
+    color: var(--color-gray-70);
+    cursor: pointer;
+}
+
+.view-btn:hover { color: var(--color-ink); }
+.view-btn.active {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+}
+
+/* === ISBN Lookup === */
+.lookup-section {
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: var(--border-hairline);
+}
+
+.lookup-row {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.lookup-row input {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+    padding: var(--space-xs) var(--space-sm);
+    border: var(--border-hairline);
+    background: var(--color-paper);
+    color: var(--color-ink);
+}
+
+.lookup-status {
+    font-size: var(--text-caption);
+    margin-top: var(--space-xs);
+    min-height: 1.2em;
+}
+
+.lookup-loading { color: var(--color-gray-70); }
+.lookup-success { color: var(--color-green); }
+.lookup-error { color: var(--color-red); }
+.lookup-warning { color: #8B6914; white-space: pre-line; }
+
+/* === Book Entry Form === */
+.form-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26, 26, 26, 0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-overlay.visible { display: flex; }
+
+.form-panel {
+    background: var(--color-paper);
+    border: var(--border-heavy);
+    padding: var(--space-lg);
+    width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.form-panel h2 {
+    font-size: var(--text-h2);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--border-medium);
+}
+
+.form-group {
+    margin-bottom: var(--space-sm);
+}
+
+.form-group label {
+    display: block;
+    font-size: var(--text-caption);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-gray-70);
+    margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    padding: var(--space-xs) var(--space-sm);
+    border: var(--border-medium);
+    background: var(--color-newsprint);
+    color: var(--color-ink);
+}
+
+.form-group textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    background: var(--color-paper);
+}
+
+.form-row {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.form-row .form-group { flex: 1; }
+
+.form-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: var(--border-medium);
+    justify-content: flex-end;
+}
+
+/* Subjects list in form */
+.subjects-list {
+    margin-top: var(--space-xs);
+}
+
+.subject-entry {
+    display: flex;
+    gap: var(--space-xs);
+    margin-bottom: 4px;
+    align-items: center;
+}
+
+.subject-entry input { flex: 1; }
+
+.subject-remove {
+    font-size: 14px;
+    background: none;
+    border: none;
+    color: var(--color-red);
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.add-subject-btn {
+    font-family: var(--font-serif);
+    font-size: var(--text-caption);
+    color: var(--color-blue);
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 4px;
+    text-decoration: underline;
+}
+
+/* === Stats View === */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.stat-box {
+    text-align: center;
+    padding: var(--space-lg);
+    border: var(--border-medium);
+    background: var(--color-paper);
+}
+
+.stat-number {
+    font-family: var(--font-mono);
+    font-size: var(--text-h1);
+    font-weight: 700;
+    display: block;
+}
+
+.stat-label {
+    font-size: var(--text-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-gray-70);
+    margin-top: var(--space-xs);
+}
+
+.chart-container {
+    background: var(--color-paper);
+    border: var(--border-medium);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.chart-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--border-light);
+}
+
+/* Horizontal bar chart (PDS-style) */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.bar-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    width: 200px;
+    flex-shrink: 0;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bar-track {
+    flex: 1;
+    height: 16px;
+    background: var(--color-gray-15);
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--color-blue);
+    transition: width 0.3s;
+}
+
+.bar-value {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    width: 40px;
+    text-align: right;
+}
+
+/* === Empty State === */
+.empty-state {
+    text-align: center;
+    padding: var(--space-2xl);
+    color: var(--color-gray-50);
+    font-style: italic;
+}
+
+/* === Footer === */
+.app-footer {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-sm);
+    border-top: var(--border-heavy);
+    text-align: center;
+    font-size: var(--text-caption);
+    color: var(--color-warm-gray);
+}
+
+/* === Confirm Dialog === */
+.confirm-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26, 26, 26, 0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-overlay.visible { display: flex; }
+
+.confirm-panel {
+    background: var(--color-paper);
+    border: var(--border-heavy);
+    padding: var(--space-lg);
+    max-width: 400px;
+}
+
+.confirm-panel p {
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-body);
+}
+
+.confirm-actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: flex-end;
+}
+
+/* === Book count badge === */
+.book-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    color: var(--color-gray-50);
+    margin-left: var(--space-sm);
+}

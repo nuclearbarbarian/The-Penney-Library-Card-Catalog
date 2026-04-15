@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- No inner field — paper goes edge to edge with thin ink border -->
+  <rect x="16" y="16" width="480" height="480" rx="96" ry="96" fill="#F5F2E8"/>
+
+  <!-- Thin ink border inset -->
+  <rect x="28" y="28" width="456" height="456" rx="84" ry="84" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+
+  <!-- Heavy rule top -->
+  <rect x="70" y="130" width="372" height="4" fill="#1A1A1A"/>
+  <!-- Hairline rule below -->
+  <rect x="70" y="140" width="372" height="1.5" fill="#1A1A1A"/>
+
+  <!-- Heavy rule bottom -->
+  <rect x="70" y="375" width="372" height="1.5" fill="#1A1A1A"/>
+  <rect x="70" y="382" width="372" height="4" fill="#1A1A1A"/>
+
+  <!-- PLCC -->
+  <text x="256" y="300" font-family="Georgia, 'Charter', serif" font-size="130" font-weight="bold" fill="#1A1A1A" text-anchor="middle" letter-spacing="6">PLCC</text>
+
+  <!-- CARD CATALOG subtitle -->
+  <text x="256" y="360" font-family="Georgia, 'Charter', serif" font-size="24" fill="#9C9788" text-anchor="middle" letter-spacing="6">CARD CATALOG</text>
+</svg>

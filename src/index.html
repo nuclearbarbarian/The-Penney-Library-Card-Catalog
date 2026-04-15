@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Penney Library Card Catalog</title>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>The Penney Library Card Catalog</h1>
+            <div class="subtitle">A Personal Collection</div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <button class="nav-btn active" data-view="catalog">Card Catalog</button>
+            <button class="nav-btn" data-view="stats">Statistics</button>
+            <span class="book-count" id="bookCount"></span>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="search-bar" id="searchBar">
+            <input type="text" id="searchInput" placeholder="Search titles, authors, subjects...">
+            <button class="btn btn-primary" id="addBookBtn">+ Add Book</button>
+        </div>
+
+        <!-- Catalog View -->
+        <section id="catalogView">
+            <!-- Card type selector -->
+            <div class="view-selector">
+                <button class="view-btn active" data-card-type="main">By Author</button>
+                <button class="view-btn" data-card-type="title">By Title</button>
+                <button class="view-btn" data-card-type="subject">By Subject</button>
+            </div>
+
+            <!-- Drawer -->
+            <div class="drawer-container">
+                <div class="drawer-tabs" id="drawerTabs"></div>
+                <div class="drawer-content">
+                    <div class="drawer-label" id="drawerLabel"></div>
+                    <div id="cardList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats View -->
+        <section id="statsView" style="display:none">
+            <div class="stats-grid" id="statsGrid"></div>
+            <div id="statsCharts"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div>Database: <span id="dbPath"></span></div>
+        </footer>
+    </div>
+
+    <!-- Add/Edit Book Form Overlay -->
+    <div class="form-overlay" id="formOverlay">
+        <div class="form-panel">
+            <h2 id="formTitle">Add Book</h2>
+            <form id="bookForm">
+                <div class="lookup-section" id="lookupSection">
+                    <div class="lookup-row">
+                        <input type="text" id="lookupISBN" placeholder="ISBN (e.g. 978-0-671-50248-5)">
+                        <button type="button" class="btn" id="lookupBtn">Look Up</button>
+                    </div>
+                    <div class="lookup-status" id="lookupStatus"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="formAuthor">Author (surname, forename)</label>
+                    <input type="text" id="formAuthor" required placeholder="Yergin, Daniel">
+                </div>
+
+                <div class="form-group">
+                    <label for="formBookTitle">Title</label>
+                    <input type="text" id="formBookTitle" required placeholder="The prize">
+                </div>
+
+                <div class="form-group">
+                    <label for="formSubtitle">Subtitle</label>
+                    <input type="text" id="formSubtitle" placeholder="the epic quest for oil, money, and power">
+                </div>
+
+                <div class="form-group">
+                    <label for="formAdditionalAuthors">Additional Authors (semicolon-separated)</label>
+                    <input type="text" id="formAdditionalAuthors" placeholder="Smith, John; Jones, Mary">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formPublisher">Publisher</label>
+                        <input type="text" id="formPublisher" placeholder="Simon & Schuster">
+                    </div>
+                    <div class="form-group">
+                        <label for="formPubPlace">Place</label>
+                        <input type="text" id="formPubPlace" placeholder="New York">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formPubYear">Year</label>
+                        <input type="text" id="formPubYear" placeholder="1991">
+                    </div>
+                    <div class="form-group">
+                        <label for="formEdition">Edition</label>
+                        <input type="text" id="formEdition" placeholder="2nd ed.">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formPages">Pages</label>
+                        <input type="number" id="formPages" placeholder="877">
+                    </div>
+                    <div class="form-group">
+                        <label for="formHeight">Height (cm)</label>
+                        <input type="number" step="0.1" id="formHeight" placeholder="24">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="formISBN">ISBN</label>
+                    <input type="text" id="formISBN" placeholder="0-671-50248-4">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formCallNumber">PLCC Call Number</label>
+                        <input type="text" id="formCallNumber" placeholder="H .Y47 1991">
+                    </div>
+                    <div class="form-group">
+                        <label for="formLccClass">PLCC Class</label>
+                        <select id="formLccClass">
+                            <option value="">--</option>
+                            <option value="A">A — General Works</option>
+                            <option value="B">B — Philosophy, Psychology, Religion</option>
+                            <option value="C">C — Auxiliary Sciences of History</option>
+                            <option value="D">D — World History</option>
+                            <option value="E">E — History of the Americas</option>
+                            <option value="F">F — History of the Americas</option>
+                            <option value="G">G — Geography, Anthropology</option>
+                            <option value="H">H — Social Sciences</option>
+                            <option value="J">J — Political Science</option>
+                            <option value="K">K — Law</option>
+                            <option value="L">L — Education</option>
+                            <option value="M">M — Music</option>
+                            <option value="N">N — Fine Arts</option>
+                            <option value="P">P — Language & Literature</option>
+                            <option value="Q">Q — Science</option>
+                            <option value="R">R — Medicine</option>
+                            <option value="S">S — Agriculture</option>
+                            <option value="T">T — Technology</option>
+                            <option value="U">U — Military Science</option>
+                            <option value="V">V — Naval Science</option>
+                            <option value="Z">Z — Bibliography, Library Science</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="formDateAcquired">Date Acquired</label>
+                    <input type="date" id="formDateAcquired">
+                </div>
+
+                <div class="form-group">
+                    <label for="formNotes">Notes</label>
+                    <textarea id="formNotes" placeholder="Personal notes about this volume..."></textarea>
+                </div>
+
+                <!-- Subjects -->
+                <div class="form-group">
+                    <label>Subjects (Library of Congress Subject Headings)</label>
+                    <div class="subjects-list" id="subjectsList"></div>
+                    <button type="button" class="add-subject-btn" id="addSubjectBtn">+ Add subject</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn" id="formCancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="formSubmitBtn">Add Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog -->
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-panel">
+            <p id="confirmMessage"></p>
+            <div class="confirm-actions">
+                <button class="btn" id="confirmNo">Cancel</button>
+                <button class="btn btn-danger" id="confirmYes">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=7"></script>
+</body>
+</html>
